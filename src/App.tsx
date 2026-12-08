@@ -1,15 +1,17 @@
 import { useCallback, useEffect, useState } from 'react';
 import { HomePage } from './components/HomePage';
 import { EditorWorkspace } from './components/EditorWorkspace';
+import { VideoEditorWorkspace } from './components/VideoEditorWorkspace';
 
-type StudioView = 'home' | 'editor';
+type StudioView = 'home' | 'editor' | 'video';
 
 function detectInitialView(): StudioView {
   if (typeof window === 'undefined') return 'home';
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('view') === 'video') return 'video';
   const rootEl = document.getElementById('root');
   if (rootEl?.dataset.initialView === 'editor') return 'editor';
   if (window.location.pathname.toLowerCase().includes('editor')) return 'editor';
-  const params = new URLSearchParams(window.location.search);
   if (params.get('view') === 'editor') return 'editor';
   return 'home';
 }
@@ -45,6 +47,16 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
+  const handleOpenVideoEditor = useCallback(() => {
+    setView('video');
+    try {
+      window.history.pushState({ view: 'video' }, '', '/?view=video');
+    } catch {
+      // Ignore history errors inside sandboxed iframes
+    }
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, []);
+
   const handleNavigateHome = useCallback(() => {
     setView('home');
     try {
@@ -63,9 +75,20 @@ export default function App() {
     );
   }
 
+  if (view === 'video') {
+    return (
+      <div className="portal-enter">
+        <VideoEditorWorkspace
+          onNavigateHome={handleNavigateHome}
+          onSwitchToPhoto={() => handleOpenEditor()}
+        />
+      </div>
+    );
+  }
+
   return (
     <div className="portal-enter">
-      <HomePage onOpenEditor={handleOpenEditor} />
+      <HomePage onOpenEditor={handleOpenEditor} onOpenVideoEditor={handleOpenVideoEditor} />
     </div>
   );
 }

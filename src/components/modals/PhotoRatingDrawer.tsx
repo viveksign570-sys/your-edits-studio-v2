@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { AutoToneIcon, CloseIcon, HistogramIcon } from '../icons/StudioIcons';
 import type { PhotoHeuristicResult } from '../../engine/geometry';
 
@@ -19,6 +19,15 @@ export const PhotoRatingDrawer: React.FC<PhotoRatingDrawerProps> = ({
   onAnalyzeNow,
   onApplyAutoEnhance,
 }) => {
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open, onClose]);
+
   if (!open) return null;
 
   return (

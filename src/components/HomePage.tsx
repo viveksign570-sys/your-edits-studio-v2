@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   AdjustIcon,
   ArrowRightIcon,
+  AutoToneIcon,
   CheckIcon,
   CloseIcon,
   CollageIcon,
@@ -16,14 +17,23 @@ import {
   MailIcon,
   MaskIcon,
   MenuIcon,
+  ResetIcon,
+  ScissorsIcon,
   TextIcon,
+  VideoIcon,
+  VolumeIcon,
 } from './icons/StudioIcons';
+import { EditorChoiceModal } from './modals/EditorChoiceModal';
+import { PrivacyPolicyModal } from './modals/PrivacyPolicyModal';
+import heroPlateImg from '../assets/images/hero_architectural_studio_1796747320216.jpg';
+import comparePlateImg from '../assets/images/compare_alpine_monograph_1796747323617.jpg';
 
-const HERO_PLATE_SRC = '/src/assets/images/hero_architectural_studio_1796747320216.jpg';
-const COMPARE_PLATE_SRC = '/src/assets/images/compare_alpine_monograph_1796747323617.jpg';
+const HERO_PLATE_SRC = heroPlateImg;
+const COMPARE_PLATE_SRC = comparePlateImg;
 
 interface HomePageProps {
   onOpenEditor: (initialTab?: string) => void;
+  onOpenVideoEditor: () => void;
 }
 
 const FEATURES = [
@@ -68,6 +78,69 @@ const FEATURES = [
     title: 'Advanced Export',
     desc: 'Export full-resolution JPG, PNG (with transparency), or WebP files with custom dimensions, aspect-ratio lock, quality slider, and live file size estimation.',
     tab: 'adjust',
+  },
+  {
+    index: '07',
+    icon: VideoIcon,
+    title: 'Multi-Track Timeline',
+    desc: 'Music, Subtitles, Stickers & Cover Track with dedicated Main Video timeline and visual audio waveform.',
+    tab: 'video',
+  },
+  {
+    index: '08',
+    icon: FiltersIcon,
+    title: 'Filter & 35+ Visual FX',
+    desc: 'Real-time color filters, calibrated film looks, and 35+ visual FX with instant playback preview.',
+    tab: 'video',
+  },
+  {
+    index: '09',
+    icon: ScissorsIcon,
+    title: 'Trim & Split',
+    desc: 'Frame-accurate timeline Trim and instant clip Split for clean cuts and pacing.',
+    tab: 'video',
+  },
+  {
+    index: '10',
+    icon: AutoToneIcon,
+    title: 'AI Edit & Cutout',
+    desc: 'One-tap AI Edit color and lighting enhancement paired with smart subject Cutout.',
+    tab: 'video',
+  },
+  {
+    index: '11',
+    icon: CropIcon,
+    title: 'Quality, Crop/Size & BG/Border',
+    desc: 'Export Quality control, aspect-ratio Crop/Size (Original, 9:16, 16:9, 1:1, 4:5), and custom BG/Border styling.',
+    tab: 'video',
+  },
+  {
+    index: '12',
+    icon: VolumeIcon,
+    title: 'Audio/FX & Captions/TTS',
+    desc: 'Audio/FX mixer, playback speed control, Auto Captions, and Text-to-Speech (TTS) voiceover.',
+    tab: 'video',
+  },
+  {
+    index: '13',
+    icon: MaskIcon,
+    title: 'AI Avatars, Mosaic/Zoom & Mask',
+    desc: 'AI Avatars overlay, Mosaic/Zoom focus effects, and geometric Masking tools.',
+    tab: 'video',
+  },
+  {
+    index: '14',
+    icon: ResetIcon,
+    title: 'Story, Reverse & Freeze',
+    desc: 'Story format presets, Reverse video playback, and instant Freeze frame holds.',
+    tab: 'video',
+  },
+  {
+    index: '15',
+    icon: LayersIcon,
+    title: 'Save Frame, Overlay, Text, Draw & Export',
+    desc: 'High-res Save Frame snapshots, custom Overlays, styled Text, freehand Draw, and direct WebM/MP4 Export.',
+    tab: 'video',
   },
 ];
 
@@ -130,8 +203,10 @@ const TOOL_CATEGORIES = [
   },
 ];
 
-export const HomePage: React.FC<HomePageProps> = ({ onOpenEditor }) => {
+export const HomePage: React.FC<HomePageProps> = ({ onOpenEditor, onOpenVideoEditor }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [choiceModalOpen, setChoiceModalOpen] = useState(false);
+  const [privacyModalOpen, setPrivacyModalOpen] = useState(false);
   const [comparePercent, setComparePercent] = useState(50);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [isDraggingCompare, setIsDraggingCompare] = useState(false);
@@ -275,7 +350,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenEditor }) => {
               <div className="flex flex-col justify-between py-12 sm:py-16 lg:col-span-5 lg:py-20 lg:pr-10">
                 <div>
                   <p className="font-mono-tabular mb-6 text-[11px] tracking-[0.02em] text-[#C8A96A]">
-                    Browser-native photo studio · Local processing · Full-resolution export
+                    Browser-native photo &amp; video studio · Local processing · Full-resolution export
                   </p>
                   <h1
                     className="font-display mb-6 text-5xl font-extrabold leading-[0.98] tracking-[-0.03em] text-[#EAE6DF] sm:text-6xl lg:text-[66px]"
@@ -284,13 +359,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenEditor }) => {
                     Create. Edit. Inspire.
                   </h1>
                   <p className="mb-10 max-w-md text-base leading-relaxed text-[#A6A29A] sm:text-lg">
-                    Transform your photos with powerful creative tools. Your imagination, your editing studio.
+                    Transform your photos and videos with powerful creative tools. Your imagination, your editing studio.
                   </p>
 
                   <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
                     <button
                       type="button"
-                      onClick={() => onOpenEditor()}
+                      onClick={() => setChoiceModalOpen(true)}
                       className="inline-flex min-h-[48px] items-center justify-center gap-2.5 whitespace-nowrap rounded-[2px] bg-[#E04F26] px-7 py-3 text-sm font-semibold text-[#141413] transition-colors hover:bg-[#C8431E]"
                     >
                       <span>Start Editing</span>
@@ -581,7 +656,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenEditor }) => {
                     <div className="lg:col-span-2 lg:flex lg:justify-end">
                       <button
                         type="button"
-                        onClick={() => onOpenEditor(feat.tab)}
+                        onClick={() => (feat.tab === 'video' ? onOpenVideoEditor() : onOpenEditor(feat.tab))}
                         className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-[2px] border border-[#2C2C29] bg-[#1C1C1A] px-4 text-xs font-semibold text-[#EAE6DF] transition-colors hover:border-[#E04F26] hover:bg-[#E04F26] hover:text-[#141413]"
                       >
                         <span>Try in Editor</span>
@@ -767,7 +842,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenEditor }) => {
             <p className="font-mono-tabular mt-2 text-xs text-[#76736C]">
               © 2026 YOUR EDITS. All rights reserved. · Contact: viveksign570@gmail.com
             </p>
-            <p className="font-mono-tabular mt-1 text-xs font-medium text-[#C8A96A]">Made by Vivek</p>
+            <p className="font-mono-tabular mt-1 text-xs font-medium text-[#C8A96A]">Made by Vivek Kumar Singh</p>
           </div>
 
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-[#A6A29A]">
@@ -778,6 +853,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenEditor }) => {
             <a href="#contact" className="transition-colors hover:text-[#EAE6DF]">Contact</a>
             <button
               type="button"
+              onClick={() => setPrivacyModalOpen(true)}
+              className="transition-colors hover:text-[#EAE6DF]"
+            >
+              Privacy Policy
+            </button>
+            <button
+              type="button"
               onClick={() => onOpenEditor()}
               className="font-semibold text-[#E04F26] transition-colors hover:text-[#EAE6DF]"
             >
@@ -786,6 +868,18 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenEditor }) => {
           </div>
         </div>
       </footer>
+
+      <EditorChoiceModal
+        open={choiceModalOpen}
+        onClose={() => setChoiceModalOpen(false)}
+        onSelectPhoto={() => onOpenEditor()}
+        onSelectVideo={onOpenVideoEditor}
+      />
+
+      <PrivacyPolicyModal
+        open={privacyModalOpen}
+        onClose={() => setPrivacyModalOpen(false)}
+      />
     </div>
   );
 };

@@ -607,3 +607,48 @@ export const StorageIcon: React.FC<IconProps> = ({ className }) => (
     <circle cx="17" cy="16.5" r="0.7" fill="currentColor" />
   </svg>
 );
+
+export const VideoIcon: React.FC<IconProps> = ({ className }) => (
+  <svg {...base(className)}>
+    <rect x="2.5" y="5" width="14" height="14" />
+    <polygon points="16.5 9.5 21.5 6.5 21.5 17.5 16.5 14.5 16.5 9.5" />
+  </svg>
+);
+
+export const PlayIcon: React.FC<IconProps> = ({ className }) => (
+  <svg {...base(className)}>
+    <polygon points="7 5 19 12 7 19 7 5" fill="currentColor" />
+  </svg>
+);
+
+export const PauseIcon: React.FC<IconProps> = ({ className }) => (
+  <svg {...base(className)}>
+    <rect x="6" y="5" width="4" height="14" fill="currentColor" />
+    <rect x="14" y="5" width="4" height="14" fill="currentColor" />
+  </svg>
+);
+
+export const ScissorsIcon: React.FC<IconProps> = ({ className }) => (
+  <svg {...base(className)}>
+    <circle cx="6.5" cy="7" r="2.5" />
+    <circle cx="6.5" cy="17" r="2.5" />
+    <line x1="8.7" y1="8.3" x2="20" y2="16" />
+    <line x1="8.7" y1="15.7" x2="20" y2="8" />
+  </svg>
+);
+
+export const VolumeIcon: React.FC<IconProps> = ({ className }) => (
+  <svg {...base(className)}>
+    <polygon points="4 9 9 9 14 5 14 19 9 15 4 15 4 9" />
+    <path d="M17.5 8.5a5 5 0 0 1 0 7" />
+  </svg>
+);
+
+export const VolumeMuteIcon: React.FC<IconProps> = ({ className }) => (
+  <svg {...base(className)}>
+    <polygon points="4 9 9 9 14 5 14 19 9 15 4 15 4 9" />
+    <line x1="17" y1="9" x2="21.5" y2="15" />
+    <line x1="21.5" y1="9" x2="17" y2="15" />
+  </svg>
+);
+
