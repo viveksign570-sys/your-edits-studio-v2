@@ -1,0 +1,6 @@
+{
+  "name": "YOUR EDITS — Ultimate Pro Photo Studio",
+  "description": "Transform your photos with powerful creative tools directly in your browser. Non-destructive adjustments, filters, crop & grids, drawing, text, emoji clipboard, background removal, collage maker, and full-resolution export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

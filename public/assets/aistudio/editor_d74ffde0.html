@@ -1,0 +1,1273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>YOUR EDITS – Pro Photo Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Dancing+Script:wght@500;700&family=Caveat:wght@500;700&family=Pacifico&family=Great+Vibes&family=Sacramento&family=Indie+Flower&family=Alex+Brush&family=Fredericka+the+Great&family=Anton&family=Montserrat:wght@300;400;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Cinzel:wght@600;800&family=Lora:ital,wght@0,500;0,700;1,500&family=Abril+Fatface&family=Poppins:wght@500;700&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="studio-page">
+  <!-- Studio Topbar -->
+  <header class="studio-topbar" role="banner">
+    <div class="topbar-left">
+      <a class="top-btn icon-only home-back-btn" href="index.html" title="Back to Home" aria-label="Back to Home">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+      </a>
+      <div class="project-pill" id="projectPill" title="Current file">
+        <span class="status-dot" id="saveDot"></span>
+        <span class="project-name" id="fileNameDisplay">Untitled Photo</span>
+      </div>
+    </div>
+
+    <div class="topbar-center desktop-only" role="toolbar" aria-label="Studio quick actions">
+      <button class="top-btn" id="undoBtn" disabled title="Undo (Ctrl+Z)" aria-label="Undo">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+        <span class="btn-lbl">Undo</span>
+      </button>
+      <button class="top-btn" id="redoBtn" disabled title="Redo (Ctrl+Y)" aria-label="Redo">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13"/></svg>
+        <span class="btn-lbl">Redo</span>
+      </button>
+      <div class="topbar-sep" aria-hidden="true"></div>
+      <button class="top-btn magic-pill" id="magicEnhanceBtn" title="1-Click Auto-Enhance" aria-label="Magic Auto-Enhance">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></svg>
+        <span>Auto-Enhance</span>
+      </button>
+      <button class="top-btn" id="compareToggleBtn" title="Hold or Click to Compare Original (Hold Spacebar)" aria-label="Toggle Original vs Edited">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span>Before / After</span>
+      </button>
+    </div>
+
+    <div class="topbar-right">
+      <div class="mobile-undo-group mobile-only" role="group" aria-label="Undo and redo">
+        <button class="top-btn icon-only" id="undoBtnMobile" disabled title="Undo (Ctrl+Z)" aria-label="Undo">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+        </button>
+        <button class="top-btn icon-only" id="redoBtnMobile" disabled title="Redo (Ctrl+Y)" aria-label="Redo">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13"/></svg>
+        </button>
+      </div>
+
+      <span class="save-status desktop-only" id="saveStatus">Ready</span>
+
+      <button class="btn small help-trigger-btn" id="openHelpBtn" title="Editor Guide & Help" aria-label="Help">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span>Help</span>
+      </button>
+
+      <button class="btn small chat-trigger-btn" id="openChatBtn" title="Open AI Edit Rating Assistant" aria-label="Open AI Edit Rating Assistant">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span class="desktop-only">Rate</span>
+      </button>
+
+      <label class="btn small upload-top-btn" for="fileInput" title="Open photo from device">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <span class="desktop-only">Open</span>
+      </label>
+      <input id="fileInput" type="file" accept="image/*" hidden>
+
+      <button class="btn primary small export-top-btn" id="openExportBtn" title="Export / Download (Ctrl+S)">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Export</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 3-Panel Studio Layout -->
+  <div class="studio-layout">
+    <nav class="studio-rail" role="tablist" aria-label="Studio Tools Navigation">
+      <button class="rail-btn active" role="tab" id="tabAdjustBtn" aria-selected="true" aria-controls="panelAdjust" data-tab="adjust" title="Tone & Details">
+        <svg class="rail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span class="rail-label">Adjust</span>
+      </button>
+
+      <button class="rail-btn" role="tab" id="tabFiltersBtn" aria-selected="false" aria-controls="panelFilters" data-tab="filters" title="Filters, Effects & Symmetry">
+        <svg class="rail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+        <span class="rail-label">Filters & FX</span>
+      </button>
+
+      <button class="rail-btn" role="tab" id="tabCropBtn" aria-selected="false" aria-controls="panelCrop" data-tab="crop" title="Crop & Collage Grid">
+        <svg class="rail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg>
+        <span class="rail-label">Crop & Grid</span>
+      </button>
+
+      <button class="rail-btn" role="tab" id="tabDrawBtn" aria-selected="false" aria-controls="panelDraw" data-tab="draw" title="Drawing Brush & Privacy Blur">
+        <svg class="rail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="m2 2 7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+        <span class="rail-label">Draw & Blur</span>
+      </button>
+
+      <button class="rail-btn" role="tab" id="tabOverlaysBtn" aria-selected="false" aria-controls="panelOverlays" data-tab="overlays" title="Text, Stickers & Meme">
+        <svg class="rail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+        <span class="rail-label">Text & Meme</span>
+      </button>
+
+      <button class="rail-btn" role="tab" id="tabLayersBtn" aria-selected="false" aria-controls="panelLayers" data-tab="layers" title="Layer Management">
+        <svg class="rail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        <span class="rail-label">Layers</span>
+      </button>
+
+      <button class="rail-btn" role="tab" id="tabProjectBtn" aria-selected="false" aria-controls="panelProject" data-tab="project" title="Project Save & Reset">
+        <svg class="rail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        <span class="rail-label">Project</span>
+      </button>
+    </nav>
+
+    <main class="studio-viewport" role="main">
+      <div class="stage-infobar">
+        <div class="infobar-left">
+          <span class="info-tag" id="imageInfo">No image loaded</span>
+          <span class="info-tag subtle" id="canvasMessage">Upload a photo to begin editing</span>
+        </div>
+        <div class="infobar-right">
+          <button class="compare-stage-btn" id="stageCompareBtn" title="Compare Original vs Edited (Tap to toggle or Hold)" aria-label="Compare Original vs Edited" aria-pressed="false">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span id="stageCompareLabel">Compare</span>
+          </button>
+          <span class="shortcut-tip desktop-only" title="Spacebar"><kbd>Space</kbd> Hold</span>
+          <div class="zoom-controls">
+            <button class="zoom-btn" id="zoomOutBtn" aria-label="Zoom out">−</button>
+            <span class="zoom-badge" id="zoomValue">100%</span>
+            <button class="zoom-btn" id="zoomInBtn" aria-label="Zoom in">+</button>
+            <button class="zoom-btn text-btn" id="zoomFitBtn" title="Fit to viewport">Fit</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="canvas-stage" id="canvasStage">
+        <div class="empty-state" id="emptyState">
+          <div class="empty-halo" aria-hidden="true">
+            <svg class="empty-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+          </div>
+          <h2>Open a photo to start editing</h2>
+          <p>Drag and drop your image anywhere here, or choose from device or quick collage.</p>
+          <div class="empty-actions">
+            <label class="btn primary" for="fileInput">Choose from Device</label>
+            <button class="btn" id="loadSampleBtn">Try Sample Photo</button>
+          </div>
+          <span class="empty-hint">Supports JPG, PNG, WEBP. Edits are processed 100% private in your browser.</span>
+        </div>
+
+        <canvas id="editorCanvas" hidden></canvas>
+
+        <div class="crop-box" id="cropBox" hidden>
+          <div class="crop-grid-line v1"></div>
+          <div class="crop-grid-line v2"></div>
+          <div class="crop-grid-line h1"></div>
+          <div class="crop-grid-line h2"></div>
+          <div class="crop-badge" id="cropRatioBadge">Freeform</div>
+        </div>
+
+        <div class="compare-badge" id="compareBadge" hidden>ORIGINAL PHOTO</div>
+      </div>
+
+      <footer class="stage-footer">
+        <div class="footer-left">
+          <button class="btn small compare-hold-btn" id="compareBtn">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span>Hold to Compare Original</span>
+          </button>
+        </div>
+        <div class="footer-right">
+          <span class="studio-credit">YOUR EDITS Studio • Designed by Vivek Kumar Singh</span>
+        </div>
+      </footer>
+    </main>
+
+    <aside class="studio-inspector" id="studioInspector" role="region" aria-label="Tool Inspector">
+      <div class="inspector-header">
+        <div class="inspector-title-wrap">
+          <h2 class="inspector-title" id="inspectorTitle">Adjustments</h2>
+          <button type="button" class="contextual-info-btn" id="contextualTipBtn" title="Quick tip for this tool" aria-label="Quick tip for this tool">i</button>
+        </div>
+        <button class="inspector-toggle" id="toggleInspectorBtn" title="Collapse / Expand Panel" aria-label="Toggle inspector panel">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+      <div class="contextual-tip-banner" id="contextualTipBanner" hidden>
+        <span id="contextualTipText">Tip: Adjust Brightness & Contrast first, or tap Auto-Enhance for instant 1-click balancing.</span>
+        <button type="button" class="tip-close-mini" id="closeContextualTipBtn" aria-label="Dismiss tip">✕</button>
+      </div>
+
+      <div class="inspector-content">
+        <!-- TAB 1: ADJUSTMENTS -->
+        <div class="inspector-panel active" id="panelAdjust" role="tabpanel" aria-labelledby="tabAdjustBtn">
+          <div class="tool-card feature-card">
+            <div class="card-header">
+              <span class="card-icon">✨</span>
+              <div>
+                <strong>Magic Auto-Enhance</strong>
+                <span class="card-sub">Instant tone & color balancing</span>
+              </div>
+            </div>
+            <button class="btn primary full magic-action-btn" id="magicEnhanceBtn2">Auto-Enhance Photo</button>
+          </div>
+
+          <div class="tool-section">
+            <div class="section-title">Tone & Lighting</div>
+            
+            <div class="control-row">
+              <div class="control-label">
+                <label for="brightness">Brightness</label>
+                <output id="brightnessValue">100%</output>
+              </div>
+              <input id="brightness" type="range" min="0" max="200" value="100" aria-label="Brightness">
+            </div>
+
+            <div class="control-row">
+              <div class="control-label">
+                <label for="contrast">Contrast</label>
+                <output id="contrastValue">100%</output>
+              </div>
+              <input id="contrast" type="range" min="0" max="200" value="100" aria-label="Contrast">
+            </div>
+
+            <div class="control-row">
+              <div class="control-label">
+                <label for="saturation">Saturation</label>
+                <output id="saturationValue">100%</output>
+              </div>
+              <input id="saturation" type="range" min="0" max="200" value="100" aria-label="Saturation">
+            </div>
+
+            <div class="control-row">
+              <div class="control-label">
+                <label for="warmth">Warmth / Color Temp</label>
+                <output id="warmthValue">0</output>
+              </div>
+              <input id="warmth" type="range" min="-50" max="50" value="0" aria-label="Warmth">
+            </div>
+          </div>
+
+          <div class="tool-section">
+            <div class="section-title">Detail & Texture</div>
+
+            <div class="control-row">
+              <div class="control-label">
+                <label for="sharpen">Sharpen (Clarity)</label>
+                <output id="sharpenValue">0%</output>
+              </div>
+              <input id="sharpen" type="range" min="0" max="100" value="0" aria-label="Sharpen">
+            </div>
+
+            <div class="control-row">
+              <div class="control-label">
+                <label for="grain">Film Grain</label>
+                <output id="grainValue">0%</output>
+              </div>
+              <input id="grain" type="range" min="0" max="100" value="0" aria-label="Film Grain">
+            </div>
+
+            <div class="control-row">
+              <div class="control-label">
+                <label for="vignette">Vignette</label>
+                <output id="vignetteValue">0%</output>
+              </div>
+              <input id="vignette" type="range" min="0" max="100" value="0" aria-label="Vignette">
+            </div>
+
+            <div class="control-row">
+              <div class="control-label">
+                <label for="blur">Soft Blur</label>
+                <output id="blurValue">0px</output>
+              </div>
+              <input id="blur" type="range" min="0" max="10" value="0" aria-label="Blur">
+            </div>
+          </div>
+
+          <div class="tool-section">
+            <div class="section-title">Histogram & RGB Tone Curves</div>
+            <div class="histogram-box">
+              <canvas id="histogramCanvas" width="280" height="86" aria-label="Live tonal histogram"></canvas>
+            </div>
+
+            <div class="curve-channel-bar" id="curveChannelBar" role="group" aria-label="RGB Curve Channels">
+              <button type="button" class="curve-ch-btn active" data-channel="rgb">RGB</button>
+              <button type="button" class="curve-ch-btn ch-r" data-channel="r">Red</button>
+              <button type="button" class="curve-ch-btn ch-g" data-channel="g">Green</button>
+              <button type="button" class="curve-ch-btn ch-b" data-channel="b">Blue</button>
+            </div>
+
+            <div class="curve-editor-wrap">
+              <canvas id="curveCanvas" width="260" height="160" aria-label="Interactive RGB Tone Curve"></canvas>
+              <div class="curve-sliders-mini">
+                <div class="control-row">
+                  <div class="control-label">
+                    <label for="curveShadows">Shadows (25%)</label>
+                    <output id="curveShadowsVal">0</output>
+                  </div>
+                  <input id="curveShadows" type="range" min="-60" max="60" value="0">
+                </div>
+                <div class="control-row">
+                  <div class="control-label">
+                    <label for="curveMidtones">Midtones (50%)</label>
+                    <output id="curveMidtonesVal">0</output>
+                  </div>
+                  <input id="curveMidtones" type="range" min="-60" max="60" value="0">
+                </div>
+                <div class="control-row">
+                  <div class="control-label">
+                    <label for="curveHighlights">Highlights (75%)</label>
+                    <output id="curveHighlightsVal">0</output>
+                  </div>
+                  <input id="curveHighlights" type="range" min="-60" max="60" value="0">
+                </div>
+              </div>
+            </div>
+            <button type="button" class="btn small secondary full" id="resetCurvesBtn">Reset RGB Curves</button>
+          </div>
+
+          <button class="btn full secondary" id="resetAdjustmentsBtn">Reset Adjustments</button>
+        </div>
+
+        <!-- TAB 2: FILTERS & CREATIVE EFFECTS -->
+        <div class="inspector-panel" id="panelFilters" role="tabpanel" aria-labelledby="tabFiltersBtn">
+          <div class="tool-section">
+            <div class="section-title">Aesthetic Filters</div>
+            <div class="filter-grid">
+              <button class="filter-btn active" data-filter="none">
+                <span class="f-preview original-f"></span>
+                <span class="f-name">Original</span>
+              </button>
+              <button class="filter-btn" data-filter="grayscale(1)">
+                <span class="f-preview bw-f"></span>
+                <span class="f-name">B&W</span>
+              </button>
+              <button class="filter-btn" data-filter="sepia(.85)">
+                <span class="f-preview sepia-f"></span>
+                <span class="f-name">Sepia</span>
+              </button>
+              <button class="filter-btn" data-filter="saturate(1.6) contrast(1.08)">
+                <span class="f-preview vivid-f"></span>
+                <span class="f-name">Vivid</span>
+              </button>
+              <button class="filter-btn" data-filter="hue-rotate(35deg) saturate(1.2)">
+                <span class="f-preview warm-f"></span>
+                <span class="f-name">Warm</span>
+              </button>
+              <button class="filter-btn" data-filter="contrast(1.25) brightness(.9)">
+                <span class="f-preview drama-f"></span>
+                <span class="f-name">Drama</span>
+              </button>
+              <button class="filter-btn" data-filter="invert(1)">
+                <span class="f-preview invert-f"></span>
+                <span class="f-name">Invert</span>
+              </button>
+              <button class="filter-btn" data-filter="contrast(1.15) saturate(.7) brightness(1.08)">
+                <span class="f-preview fade-f"></span>
+                <span class="f-name">Fade</span>
+              </button>
+              <button class="filter-btn" data-filter="hue-rotate(180deg) saturate(1.2)">
+                <span class="f-preview cool-f"></span>
+                <span class="f-name">Cool</span>
+              </button>
+              <button class="filter-btn" data-filter="contrast(1.28) saturate(1.22) sepia(.22)">
+                <span class="f-preview cinematic-f"></span>
+                <span class="f-name">Cinematic</span>
+              </button>
+              <button class="filter-btn" data-filter="grayscale(1) contrast(1.45) brightness(.95)">
+                <span class="f-preview noir-f"></span>
+                <span class="f-name">Noir</span>
+              </button>
+              <button class="filter-btn" data-filter="brightness(1.08) contrast(.92) saturate(1.25)">
+                <span class="f-preview pastel-f"></span>
+                <span class="f-name">Pastel</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="tool-section">
+            <div class="section-title">Gradient Overlays & Duotones</div>
+            <div class="gradient-grid" id="gradientGrid">
+              <button class="gradient-btn active" data-gradient="none" title="No gradient">
+                <span class="g-swatch none-g">✕</span>
+                <span class="g-name">None</span>
+              </button>
+              <button class="gradient-btn" data-gradient="sunset" title="Sunset Glow">
+                <span class="g-swatch sunset-g"></span>
+                <span class="g-name">Sunset</span>
+              </button>
+              <button class="gradient-btn" data-gradient="cyberpunk" title="Cyberpunk Neon">
+                <span class="g-swatch cyberpunk-g"></span>
+                <span class="g-name">Cyberpunk</span>
+              </button>
+              <button class="gradient-btn" data-gradient="golden" title="Golden Hour">
+                <span class="g-swatch golden-g"></span>
+                <span class="g-name">Golden</span>
+              </button>
+              <button class="gradient-btn" data-gradient="emerald" title="Duotone Emerald">
+                <span class="g-swatch emerald-g"></span>
+                <span class="g-name">Emerald</span>
+              </button>
+              <button class="gradient-btn" data-gradient="vintage" title="Vintage Film">
+                <span class="g-swatch vintage-g"></span>
+                <span class="g-name">Vintage</span>
+              </button>
+            </div>
+
+            <div class="control-row" style="margin-top:10px;">
+              <div class="control-label">
+                <label for="gradientOpacity">Overlay Opacity</label>
+                <output id="gradientOpacityValue">40%</output>
+              </div>
+              <input id="gradientOpacity" type="range" min="5" max="100" value="40">
+            </div>
+
+            <div class="control-row">
+              <label for="gradientBlend" class="group-label">Blend Mode</label>
+              <select class="format-select full" id="gradientBlend">
+                <option value="overlay">Overlay (Recommended)</option>
+                <option value="screen">Screen (Lightening)</option>
+                <option value="multiply">Multiply (Shadow Tint)</option>
+                <option value="soft-light">Soft Light (Subtle)</option>
+                <option value="color">Color (Duotone)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="tool-section">
+            <div class="section-title">Mirror & Symmetry (Kaleidoscope)</div>
+            <div class="symmetry-grid" id="symmetryGrid">
+              <button class="sym-btn active" data-sym="none">
+                <span class="sym-ico">⧉</span>
+                <span>Normal</span>
+              </button>
+              <button class="sym-btn" data-sym="horizontal">
+                <span class="sym-ico">⇋</span>
+                <span>H-Mirror</span>
+              </button>
+              <button class="sym-btn" data-sym="vertical">
+                <span class="sym-ico">⇅</span>
+                <span>V-Mirror</span>
+              </button>
+              <button class="sym-btn" data-sym="quad">
+                <span class="sym-ico">❖</span>
+                <span>4-Way Quad</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="tool-section">
+            <div class="section-title">Border Frame</div>
+            <select class="format-select full" id="frameStyle" aria-label="Border Frame Style">
+              <option value="none">None (No Border)</option>
+              <option value="white">Classic Gallery White</option>
+              <option value="dark">Cinema Obsidian Black</option>
+              <option value="purple">Studio Neon Purple</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- TAB 3: CROP & COLLAGE GRID -->
+        <div class="inspector-panel" id="panelCrop" role="tabpanel" aria-labelledby="tabCropBtn">
+          <div class="tool-section">
+            <div class="section-title">Social Aspect Ratios</div>
+            <div class="ratio-grid" id="ratioGrid">
+              <button class="ratio-btn active" data-ratio="free">
+                <span class="ratio-icon">◻</span>
+                <span class="ratio-title">Freeform</span>
+                <span class="ratio-sub">Custom</span>
+              </button>
+              <button class="ratio-btn" data-ratio="1:1">
+                <span class="ratio-icon">⬛</span>
+                <span class="ratio-title">1:1</span>
+                <span class="ratio-sub">Instagram</span>
+              </button>
+              <button class="ratio-btn" data-ratio="4:5">
+                <span class="ratio-icon">▯</span>
+                <span class="ratio-title">4:5</span>
+                <span class="ratio-sub">IG Portrait</span>
+              </button>
+              <button class="ratio-btn" data-ratio="9:16">
+                <span class="ratio-icon">📱</span>
+                <span class="ratio-title">9:16</span>
+                <span class="ratio-sub">Reels / Story</span>
+              </button>
+              <button class="ratio-btn" data-ratio="16:9">
+                <span class="ratio-icon">▭</span>
+                <span class="ratio-title">16:9</span>
+                <span class="ratio-sub">YouTube / Web</span>
+              </button>
+              <button class="ratio-btn" data-ratio="4:3">
+                <span class="ratio-icon">📷</span>
+                <span class="ratio-title">4:3</span>
+                <span class="ratio-sub">Photo Standard</span>
+              </button>
+            </div>
+
+            <div class="button-grid" style="margin-top:12px;">
+              <button class="btn primary" id="cropBtn">Start Crop</button>
+              <button class="btn secondary" id="cancelCropBtn">Cancel Crop</button>
+            </div>
+            <p class="hint">Choose an aspect ratio above, then drag across your photo to crop.</p>
+          </div>
+
+          <div class="tool-section">
+            <div class="section-title">Transform & Orientation</div>
+            <div class="button-grid">
+              <button class="btn" id="rotateLeft">↶ Rotate Left</button>
+              <button class="btn" id="rotateRight">↷ Rotate Right</button>
+              <button class="btn" id="flipH">⇋ Flip H</button>
+              <button class="btn" id="flipV">⇅ Flip V</button>
+            </div>
+
+            <div class="control-row" style="margin-top:14px;">
+              <div class="control-label">
+                <label for="zoom">Canvas Zoom</label>
+                <output id="zoomValueInspector">100%</output>
+              </div>
+              <input id="zoom" type="range" min="50" max="200" value="100" aria-label="Canvas Zoom">
+            </div>
+          </div>
+
+          <div class="tool-section">
+            <div class="section-title">Photo Collage Maker</div>
+            <p class="hint" style="margin-top:0;">Combine multiple photos into a single split grid canvas.</p>
+            
+            <div class="collage-layouts" id="collageLayouts">
+              <button class="collage-card active" data-layout="2v">
+                <div class="collage-icon c-2v"><span></span><span></span></div>
+                <span>2 Slots (Vertical)</span>
+              </button>
+              <button class="collage-card" data-layout="2h">
+                <div class="collage-icon c-2h"><span></span><span></span></div>
+                <span>2 Slots (Horizontal)</span>
+              </button>
+              <button class="collage-card" data-layout="3featured">
+                <div class="collage-icon c-3f"><span class="big"></span><div class="side"><span></span><span></span></div></div>
+                <span>3 Slots (Featured)</span>
+              </button>
+              <button class="collage-card" data-layout="4grid">
+                <div class="collage-icon c-4g"><span></span><span></span><span></span><span></span></div>
+                <span>4 Slots (2x2 Grid)</span>
+              </button>
+            </div>
+
+            <div class="collage-slots-row" id="collageSlotsRow">
+              <label class="slot-box" id="slotBox1">
+                <span>Photo 1</span>
+                <input type="file" id="slotInput1" accept="image/*" hidden>
+                <div class="slot-thumb" id="slotThumb1">＋ Upload</div>
+              </label>
+              <label class="slot-box" id="slotBox2">
+                <span>Photo 2</span>
+                <input type="file" id="slotInput2" accept="image/*" hidden>
+                <div class="slot-thumb" id="slotThumb2">＋ Upload</div>
+              </label>
+              <label class="slot-box" id="slotBox3" style="display:none;">
+                <span>Photo 3</span>
+                <input type="file" id="slotInput3" accept="image/*" hidden>
+                <div class="slot-thumb" id="slotThumb3">＋ Upload</div>
+              </label>
+              <label class="slot-box" id="slotBox4" style="display:none;">
+                <span>Photo 4</span>
+                <input type="file" id="slotInput4" accept="image/*" hidden>
+                <div class="slot-thumb" id="slotThumb4">＋ Upload</div>
+              </label>
+            </div>
+
+            <div class="control-row" style="margin-top:8px;">
+              <div class="control-label">
+                <label for="collageSpacing">Grid Spacing</label>
+                <output id="collageSpacingVal">12px</output>
+              </div>
+              <input id="collageSpacing" type="range" min="0" max="32" value="12">
+            </div>
+
+            <button class="btn primary full" id="buildCollageBtn" style="margin-top:8px;">Create Collage Canvas</button>
+          </div>
+        </div>
+
+        <!-- TAB 4: DRAW & PRIVACY BLUR -->
+        <div class="inspector-panel" id="panelDraw" role="tabpanel" aria-labelledby="tabDrawBtn">
+          <div class="tool-section">
+            <div class="section-title">Freehand Drawing Brush</div>
+            
+            <div class="tool-mode-bar">
+              <button class="mode-pill active" id="drawModeBrush" data-brush-mode="brush">
+                <span>🖌️ Standard</span>
+              </button>
+              <button class="mode-pill" id="drawModeNeon" data-brush-mode="neon">
+                <span>✨ Neon Glow</span>
+              </button>
+              <button class="mode-pill" id="drawModeHighlighter" data-brush-mode="highlighter">
+                <span>🖊️ Marker</span>
+              </button>
+              <button class="mode-pill" id="drawModeEraser" data-brush-mode="eraser">
+                <span>🧹 Eraser</span>
+              </button>
+            </div>
+
+            <div class="control-row">
+              <div class="control-label">
+                <label for="brushSize">Brush Size</label>
+                <output id="brushSizeVal">14px</output>
+              </div>
+              <input id="brushSize" type="range" min="2" max="80" value="14">
+            </div>
+
+            <div class="control-row">
+              <div class="control-label">
+                <label for="brushOpacity">Brush Opacity</label>
+                <output id="brushOpacityVal">100%</output>
+              </div>
+              <input id="brushOpacity" type="range" min="10" max="100" value="100">
+            </div>
+
+            <div class="control-row">
+              <label class="group-label">Brush Color</label>
+              <div class="color-swatch-row">
+                <button class="swatch active" style="background:#ffffff;" data-color="#ffffff"></button>
+                <button class="swatch" style="background:#111111;" data-color="#111111"></button>
+                <button class="swatch" style="background:#ef4444;" data-color="#ef4444"></button>
+                <button class="swatch" style="background:#f59e0b;" data-color="#f59e0b"></button>
+                <button class="swatch" style="background:#10b981;" data-color="#10b981"></button>
+                <button class="swatch" style="background:#38bdf8;" data-color="#38bdf8"></button>
+                <button class="swatch" style="background:#8b5cf6;" data-color="#8b5cf6"></button>
+                <button class="swatch" style="background:#ec4899;" data-color="#ec4899"></button>
+                <label class="color-input-btn" title="Custom Color">
+                  <span>🎨</span>
+                  <input type="color" id="brushColorPicker" value="#ffffff" hidden>
+                </label>
+              </div>
+            </div>
+
+            <div class="button-grid" style="margin-top:10px;">
+              <button class="btn secondary" id="clearDrawingBtn">Clear Drawings</button>
+            </div>
+            <p class="hint">Draw directly on your photo. Drawings are non-destructive and managed as an overlay.</p>
+          </div>
+
+          <div class="tool-section">
+            <div class="section-title">Privacy Blur & Pixelate Brush</div>
+            <p class="hint" style="margin-top:0;">Paint over sensitive areas, faces, or license plates to obscure them.</p>
+
+            <div class="tool-mode-bar">
+              <button class="mode-pill active" id="privModePixelate" data-privacy-mode="pixelate">
+                <span>▦ Pixelate Mosaic</span>
+              </button>
+              <button class="mode-pill" id="privModeBlur" data-privacy-mode="blur">
+                <span>🌫️ Heavy Blur</span>
+              </button>
+            </div>
+
+            <div class="control-row">
+              <div class="control-label">
+                <label for="privacyBrushSize">Brush Diameter</label>
+                <output id="privacyBrushSizeVal">36px</output>
+              </div>
+              <input id="privacyBrushSize" type="range" min="12" max="120" value="36">
+            </div>
+
+            <div class="control-row" id="pixelateBlockRow">
+              <div class="control-label">
+                <label for="privacyBlockSize">Pixelate Block Size</label>
+                <output id="privacyBlockSizeVal">14px</output>
+              </div>
+              <input id="privacyBlockSize" type="range" min="6" max="30" value="14">
+            </div>
+
+            <button class="btn secondary full" id="clearPrivacyBtn">Clear Privacy Edits</button>
+          </div>
+        </div>
+
+        <!-- TAB 5: TEXT, MEME & WATERMARK -->
+        <div class="inspector-panel" id="panelOverlays" role="tabpanel" aria-labelledby="tabOverlaysBtn">
+          <div class="tool-section">
+            <div class="section-title">Text & Live Preview</div>
+            <input class="text-input" id="textInput" maxlength="100" placeholder="Type caption or title..." autocomplete="off">
+            <div class="text-live-preview-box" id="textLivePreviewBox" aria-label="Live Text Preview">
+              <span class="live-preview-badge">LIVE PREVIEW</span>
+              <div class="live-preview-sample" id="textLivePreviewSample">Your Text Style</div>
+            </div>
+            <div class="button-grid" style="margin-top:8px;">
+              <button class="btn primary" id="addTextBtn">Add Text</button>
+              <button class="btn danger" id="removeOverlayBtn" disabled>Remove Selected</button>
+            </div>
+          </div>
+
+          <div class="tool-section">
+            <div class="section-title-row">
+              <span class="section-title">Writing Styles</span>
+              <span class="active-font-badge" id="activeFontBadge">Modern Sans Serif</span>
+            </div>
+
+            <div class="writing-cat-tabs" role="tablist" aria-label="Writing Style Categories">
+              <button type="button" class="writing-cat-tab active" data-writing-cat="handwriting" role="tab" aria-selected="true">✍️ Handwriting</button>
+              <button type="button" class="writing-cat-tab" data-writing-cat="professional" role="tab" aria-selected="false">🏛️ Professional</button>
+            </div>
+
+            <!-- Category A: Handwriting Styles -->
+            <div class="writing-font-strip active" id="fontCatHandwriting" role="tabpanel">
+              <button type="button" class="font-style-card" data-font-name="Cursive" data-font-family="'Dancing Script', cursive" style="font-family: 'Dancing Script', cursive;">
+                <span class="font-sample">Hello World</span>
+                <span class="font-label">Cursive</span>
+              </button>
+              <button type="button" class="font-style-card" data-font-name="Handwritten" data-font-family="'Caveat', cursive" style="font-family: 'Caveat', cursive;">
+                <span class="font-sample">Handwritten</span>
+                <span class="font-label">Handwritten</span>
+              </button>
+              <button type="button" class="font-style-card" data-font-name="Brush Script" data-font-family="'Pacifico', cursive" style="font-family: 'Pacifico', cursive;">
+                <span class="font-sample">Brush Vibe</span>
+                <span class="font-label">Brush Script</span>
+              </button>
+              <button type="button" class="font-style-card" data-font-name="Calligraphy" data-font-family="'Great Vibes', cursive" style="font-family: 'Great Vibes', cursive;">
+                <span class="font-sample">Calligraphy</span>
+                <span class="font-label">Calligraphy</span>
+              </button>
+              <button type="button" class="font-style-card" data-font-name="Signature" data-font-family="'Sacramento', cursive" style="font-family: 'Sacramento', cursive;">
+                <span class="font-sample">Signature</span>
+                <span class="font-label">Signature</span>
+              </button>
+              <button type="button" class="font-style-card" data-font-name="Casual Writing" data-font-family="'Indie Flower', cursive" style="font-family: 'Indie Flower', cursive;">
+                <span class="font-sample">Casual Note</span>
+                <span class="font-label">Casual Writing</span>
+              </button>
+              <button type="button" class="font-style-card" data-font-name="Elegant Script" data-font-family="'Alex Brush', cursive" style="font-family: 'Alex Brush', cursive;">
+                <span class="font-sample">Elegant Art</span>
+                <span class="font-label">Elegant Script</span>
+              </button>
+              <button type="button" class="font-style-card" data-font-name="Chalk Writing" data-font-family="'Fredericka the Great', cursive" style="font-family: 'Fredericka the Great', cursive;">
+                <span class="font-sample">Chalk Board</span>
+                <span class="font-label">Chalk Writing</span>
+              </button>
+            </div>
+
+            <!-- Category B: Professional Styles -->
+            <div class="writing-font-strip" id="fontCatProfessional" role="tabpanel" hidden>
+              <button type="button" class="font-style-card active" data-font-name="Modern Sans Serif" data-font-family="Sora, sans-serif" style="font-family: Sora, sans-serif;">
+                <span class="font-sample">Modern Sans</span>
+                <span class="font-label">Modern Sans Serif</span>
+              </button>
+              <button type="button" class="font-style-card" data-font-name="Bold" data-font-family="'Anton', sans-serif" style="font-family: 'Anton', sans-serif;">
+                <span class="font-sample">BOLD IMPACT</span>
+                <span class="font-label">Bold</span>
+              </button>
+              <button type="button" class="font-style-card" data-font-name="Minimal" data-font-family="'Montserrat', sans-serif" data-font-weight="300" style="font-family: 'Montserrat', sans-serif; font-weight: 300;">
+                <span class="font-sample">Minimal Clean</span>
+                <span class="font-label">Minimal</span>
+              </button>
+              <button type="button" class="font-style-card" data-font-name="Elegant Serif" data-font-family="'Playfair Display', serif" style="font-family: 'Playfair Display', serif;">
+                <span class="font-sample">Elegant Serif</span>
+                <span class="font-label">Elegant Serif</span>
+              </button>
+              <button type="button" class="font-style-card" data-font-name="Luxury" data-font-family="'Cinzel', serif" style="font-family: 'Cinzel', serif;">
+                <span class="font-sample">LUXURY GOLD</span>
+                <span class="font-label">Luxury</span>
+              </button>
+              <button type="button" class="font-style-card" data-font-name="Editorial" data-font-family="'Lora', serif" style="font-family: 'Lora', serif;">
+                <span class="font-sample">Editorial Press</span>
+                <span class="font-label">Editorial</span>
+              </button>
+              <button type="button" class="font-style-card" data-font-name="Vintage" data-font-family="'Abril Fatface', serif" style="font-family: 'Abril Fatface', serif;">
+                <span class="font-sample">Vintage Era</span>
+                <span class="font-label">Vintage</span>
+              </button>
+              <button type="button" class="font-style-card" data-font-name="Geometric" data-font-family="'Poppins', sans-serif" style="font-family: 'Poppins', sans-serif;">
+                <span class="font-sample">Geometric</span>
+                <span class="font-label">Geometric</span>
+              </button>
+              <button type="button" class="font-style-card" data-font-name="Futuristic" data-font-family="'Orbitron', sans-serif" style="font-family: 'Orbitron', sans-serif;">
+                <span class="font-sample">CYBER TECH</span>
+                <span class="font-label">Futuristic</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="tool-section">
+            <div class="section-title">Text Customization</div>
+
+            <!-- Formatting Toggles & Alignment -->
+            <div class="text-format-toolbar">
+              <div class="format-btn-group" role="group" aria-label="Text Style Toggles">
+                <button type="button" class="fmt-toggle-btn active" id="textBoldBtn" title="Bold" aria-pressed="true"><strong>B</strong></button>
+                <button type="button" class="fmt-toggle-btn" id="textItalicBtn" title="Italic" aria-pressed="false"><em>I</em></button>
+                <button type="button" class="fmt-toggle-btn" id="textUnderlineBtn" title="Underline" aria-pressed="false"><u>U</u></button>
+              </div>
+              <div class="format-btn-group" role="group" aria-label="Text Alignment">
+                <button type="button" class="fmt-align-btn" data-align="left" title="Align Left" aria-pressed="false">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="17" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="17" y1="18" x2="3" y2="18"/></svg>
+                </button>
+                <button type="button" class="fmt-align-btn active" data-align="center" title="Align Center" aria-pressed="true">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="10" x2="6" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="18" y1="18" x2="6" y2="18"/></svg>
+                </button>
+                <button type="button" class="fmt-align-btn" data-align="right" title="Align Right" aria-pressed="false">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="21" y1="10" x2="7" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="21" y1="18" x2="7" y2="18"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Classic Font Selector Sync (Backwards Compatible) -->
+            <div class="text-controls">
+              <label class="color-pick" title="Text Color">
+                <span>Color</span>
+                <input type="color" id="textColor" value="#ffffff">
+              </label>
+              <select class="format-select" id="textFont" aria-label="Font Family" style="flex:1;padding:7px 10px;">
+                <optgroup label="Professional Styles">
+                  <option value="Sora, sans-serif">Modern Sans Serif</option>
+                  <option value="'Anton', sans-serif">Bold</option>
+                  <option value="'Montserrat', sans-serif">Minimal</option>
+                  <option value="'Playfair Display', serif">Elegant Serif</option>
+                  <option value="'Cinzel', serif">Luxury</option>
+                  <option value="'Lora', serif">Editorial</option>
+                  <option value="'Abril Fatface', serif">Vintage</option>
+                  <option value="'Poppins', sans-serif">Geometric</option>
+                  <option value="'Orbitron', sans-serif">Futuristic</option>
+                </optgroup>
+                <optgroup label="Handwriting Styles">
+                  <option value="'Dancing Script', cursive">Cursive</option>
+                  <option value="'Caveat', cursive">Handwritten</option>
+                  <option value="'Pacifico', cursive">Brush Script</option>
+                  <option value="'Great Vibes', cursive">Calligraphy</option>
+                  <option value="'Sacramento', cursive">Signature</option>
+                  <option value="'Indie Flower', cursive">Casual Writing</option>
+                  <option value="'Alex Brush', cursive">Elegant Script</option>
+                  <option value="'Fredericka the Great', cursive">Chalk Writing</option>
+                </optgroup>
+                <optgroup label="Classic System Fonts">
+                  <option value="Impact, sans-serif">Bold Impact</option>
+                  <option value="Georgia, serif">Classic Serif</option>
+                  <option value="'JetBrains Mono', monospace">Tech Mono</option>
+                  <option value="cursive">Hand Script</option>
+                </optgroup>
+              </select>
+            </div>
+
+            <!-- Opacity -->
+            <div class="control-row">
+              <div class="control-label">
+                <label for="textOpacity">Text Opacity</label>
+                <output id="textOpacityVal">100%</output>
+              </div>
+              <input type="range" id="textOpacity" min="10" max="100" value="100">
+            </div>
+
+            <!-- Font Size & Rotation -->
+            <div class="control-row">
+              <div class="control-label">
+                <label for="textSize">Size (or Drag Corner Handle)</label>
+                <output id="textSizeVal">55</output>
+              </div>
+              <input type="range" id="textSize" min="18" max="180" value="55">
+            </div>
+
+            <div class="control-row">
+              <div class="control-label">
+                <label for="textRotation">Rotation (or Drag Top Handle)</label>
+                <output id="textRotationVal">0°</output>
+              </div>
+              <input type="range" id="textRotation" min="-180" max="180" value="0">
+            </div>
+
+            <!-- Letter Spacing & Line Height -->
+            <div class="control-row">
+              <div class="control-label">
+                <label for="textLetterSpacing">Letter Spacing</label>
+                <output id="textLetterSpacingVal">0px</output>
+              </div>
+              <input type="range" id="textLetterSpacing" min="-4" max="30" value="0">
+            </div>
+
+            <div class="control-row">
+              <div class="control-label">
+                <label for="textLineHeight">Line Height</label>
+                <output id="textLineHeightVal">1.20</output>
+              </div>
+              <input type="range" id="textLineHeight" min="80" max="220" value="120">
+            </div>
+
+            <!-- Text Shadow & Text Outline -->
+            <div class="control-row">
+              <div class="control-label">
+                <label for="textShadowBlur">Text Shadow</label>
+                <output id="textShadowBlurVal">6px</output>
+              </div>
+              <input type="range" id="textShadowBlur" min="0" max="40" value="6">
+            </div>
+
+            <div class="text-controls">
+              <label class="color-pick" title="Outline Color">
+                <span>Outline</span>
+                <input type="color" id="textOutlineColor" value="#000000">
+              </label>
+              <div class="control-row" style="flex:1;">
+                <div class="control-label">
+                  <label for="textOutlineWidth">Outline Width</label>
+                  <output id="textOutlineWidthVal">3</output>
+                </div>
+                <input type="range" id="textOutlineWidth" min="0" max="14" value="3">
+              </div>
+            </div>
+
+            <!-- Text Background -->
+            <div class="text-controls">
+              <label class="toggle-check-row" style="flex:1;">
+                <input type="checkbox" id="textBgPill">
+                <span>Add Highlight Pill Behind Text</span>
+              </label>
+              <label class="color-pick" title="Background Color">
+                <span>BG</span>
+                <input type="color" id="textBgColor" value="#17151D">
+              </label>
+            </div>
+
+            <!-- Text Position Quick Presets -->
+            <div class="control-row">
+              <label class="group-label">Text Position (or Drag on Photo)</label>
+              <div class="pos-preset-grid" id="textPosGrid">
+                <button type="button" class="pos-btn text-pos-btn" data-tx="0.22" data-ty="0.18">Top Left</button>
+                <button type="button" class="pos-btn text-pos-btn" data-tx="0.50" data-ty="0.18">Top Center</button>
+                <button type="button" class="pos-btn text-pos-btn" data-tx="0.78" data-ty="0.18">Top Right</button>
+                <button type="button" class="pos-btn text-pos-btn" data-tx="0.22" data-ty="0.50">Mid Left</button>
+                <button type="button" class="pos-btn text-pos-btn" data-tx="0.50" data-ty="0.50">Center</button>
+                <button type="button" class="pos-btn text-pos-btn" data-tx="0.78" data-ty="0.50">Mid Right</button>
+                <button type="button" class="pos-btn text-pos-btn" data-tx="0.22" data-ty="0.82">Btm Left</button>
+                <button type="button" class="pos-btn text-pos-btn" data-tx="0.50" data-ty="0.82">Btm Center</button>
+                <button type="button" class="pos-btn text-pos-btn" data-tx="0.78" data-ty="0.82">Btm Right</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="tool-section">
+            <div class="section-title">Classic Meme Generator</div>
+            <p class="hint" style="margin-top:0;">Create bold Impact-style outlined top and bottom meme captions.</p>
+            
+            <div class="control-row">
+              <label for="memeTopText" class="group-label">Top Text</label>
+              <input class="text-input" id="memeTopText" placeholder="WHEN YOU..." maxlength="60" autocomplete="off">
+            </div>
+
+            <div class="control-row">
+              <label for="memeBottomText" class="group-label">Bottom Text</label>
+              <input class="text-input" id="memeBottomText" placeholder="AND IT FINALLY WORKS" maxlength="60" autocomplete="off">
+            </div>
+
+            <div class="button-grid" style="margin-top:10px;">
+              <button class="btn primary" id="applyMemeBtn">Generate Meme</button>
+              <button class="btn secondary" id="clearMemeBtn">Clear Meme</button>
+            </div>
+          </div>
+
+          <div class="tool-section">
+            <div class="section-title">Watermark Tool</div>
+            <input class="text-input" id="watermarkText" placeholder="© YOUR EDITS / @myusername" maxlength="50" autocomplete="off">
+
+            <div class="control-row" style="margin-top:8px;">
+              <div class="control-label">
+                <label for="watermarkOpacity">Watermark Opacity</label>
+                <output id="watermarkOpacityVal">60%</output>
+              </div>
+              <input id="watermarkOpacity" type="range" min="10" max="100" value="60">
+            </div>
+
+            <div class="control-row">
+              <label class="group-label">Corner Position</label>
+              <div class="pos-preset-grid" id="watermarkPosGrid">
+                <button class="pos-btn" data-pos="top-left">Top Left</button>
+                <button class="pos-btn" data-pos="top-right">Top Right</button>
+                <button class="pos-btn" data-pos="bottom-left">Btm Left</button>
+                <button class="pos-btn active" data-pos="bottom-right">Btm Right</button>
+                <button class="pos-btn" data-pos="center">Center</button>
+                <button class="pos-btn" data-pos="tile">Tile Grid</button>
+              </div>
+            </div>
+
+            <button class="btn secondary full" id="applyWatermarkBtn" style="margin-top:10px;">Add Watermark</button>
+          </div>
+
+          <div class="tool-section">
+            <div class="section-title">Emoji Stickers</div>
+            <div class="sticker-bar">
+              <button class="sticker-btn" data-sticker="⭐">⭐</button>
+              <button class="sticker-btn" data-sticker="🔥">🔥</button>
+              <button class="sticker-btn" data-sticker="❤️">❤️</button>
+              <button class="sticker-btn" data-sticker="✨">✨</button>
+              <button class="sticker-btn" data-sticker="😎">😎</button>
+              <button class="sticker-btn" data-sticker="👑">👑</button>
+              <button class="sticker-btn" data-sticker="🎯">🎯</button>
+              <button class="sticker-btn" data-sticker="📸">📸</button>
+            </div>
+          </div>
+
+          <div class="tool-section">
+            <button class="btn full secondary" id="clearOverlaysBtn">Clear All Text & Stickers</button>
+            <p class="hint">Tap any text or sticker directly on the photo to select, drag to reposition, or press <kbd>Delete</kbd> to remove.</p>
+          </div>
+        </div>
+
+        <!-- TAB 6: LAYER MANAGEMENT SYSTEM -->
+        <div class="inspector-panel" id="panelLayers" role="tabpanel" aria-labelledby="tabLayersBtn">
+          <div class="tool-section">
+            <div class="section-title">Studio Layers</div>
+            <p class="hint" style="margin-top:0;">Manage, reorder, lock, duplicate or hide individual layers.</p>
+
+            <div class="layer-stack" id="layerStack">
+              <div class="empty-layers" id="emptyLayersMsg">No active overlay layers. Add text, stickers, or drawings to manage layers.</div>
+            </div>
+
+            <div class="control-row" style="margin-top:10px;">
+              <div class="control-label">
+                <label for="layerOpacitySlider">Layer Opacity</label>
+                <output id="layerOpacityVal">100%</output>
+              </div>
+              <input id="layerOpacitySlider" type="range" min="0" max="100" value="100">
+            </div>
+
+            <div class="control-row">
+              <label for="layerBlendSelect" class="group-label">Layer Blend Mode</label>
+              <select class="format-select full" id="layerBlendSelect">
+                <option value="source-over">Normal</option>
+                <option value="multiply">Multiply</option>
+                <option value="screen">Screen</option>
+                <option value="overlay">Overlay</option>
+                <option value="soft-light">Soft Light</option>
+              </select>
+            </div>
+
+            <div class="layer-actions-bar" id="layerActionsBar">
+              <button class="layer-act-btn" id="layerBringForwardBtn" title="Bring Forward">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
+                <span>Up</span>
+              </button>
+              <button class="layer-act-btn" id="layerSendBackwardBtn" title="Send Backward">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                <span>Down</span>
+              </button>
+              <button class="layer-act-btn" id="layerDuplicateBtn" title="Duplicate Layer">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <span>Clone</span>
+              </button>
+              <button class="layer-act-btn" id="layerToggleLockBtn" title="Lock / Unlock">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <span>Lock</span>
+              </button>
+              <button class="layer-act-btn danger" id="layerDeleteBtn" title="Delete Layer">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+                <span>Delete</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="tool-section">
+            <div class="section-title">Layer Masking (Hide / Reveal)</div>
+            <p class="hint" style="margin-top:0;">Paint directly on the photo to hide or reveal parts of your edits, drawings & overlays.</p>
+            <div class="tool-mode-bar">
+              <button type="button" class="mode-pill" id="maskPaintToggleBtn">🖌️ Mask Brush: OFF</button>
+              <button type="button" class="mode-pill active" id="maskActionHideBtn" data-mask-action="hide">Hide</button>
+              <button type="button" class="mode-pill" id="maskActionRevealBtn" data-mask-action="reveal">Reveal</button>
+            </div>
+            <div class="tool-mode-bar">
+              <button type="button" class="mode-pill active" id="maskSoftBtn" data-mask-edge="soft">Soft Edge</button>
+              <button type="button" class="mode-pill" id="maskHardBtn" data-mask-edge="hard">Hard Edge</button>
+            </div>
+            <div class="control-row">
+              <div class="control-label">
+                <label for="maskBrushSize">Mask Brush Size</label>
+                <output id="maskBrushSizeVal">40px</output>
+              </div>
+              <input id="maskBrushSize" type="range" min="10" max="150" value="40">
+            </div>
+            <div class="button-grid">
+              <button type="button" class="btn small secondary" id="maskInvertBtn">Invert Mask</button>
+              <button type="button" class="btn small secondary" id="maskResetBtn">Reset Mask</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 7: PROJECT & AUTOSAVE -->
+        <div class="inspector-panel" id="panelProject" role="tabpanel" aria-labelledby="tabProjectBtn">
+          <div class="tool-section">
+            <div class="section-title">Studio Project & Preferences</div>
+            <p class="hint" style="margin-top:0;">Projects auto-save locally via IndexedDB so large edits never get lost.</p>
+            <button class="btn full secondary" id="hapticToggleBtn" style="margin-bottom:8px;">📳 Haptic Feedback: ON</button>
+            <button class="btn full primary" id="saveBtn">Save Project Now</button>
+            <button class="btn full secondary" id="resetBtn" style="margin-top:10px;">Reset All Edits</button>
+            <button class="btn full danger" id="clearBtn" style="margin-top:10px;">Clear Photo / Start Fresh</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Custom Export Studio Modal -->
+  <div class="modal-backdrop" id="exportModal" hidden role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="exportModalTitle">Export Studio Photo</h3>
+          <span class="modal-sub">Choose format, quality and download</span>
+        </div>
+        <button class="modal-close" id="closeExportBtn" aria-label="Close export dialog">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="export-group">
+          <label class="group-label">File Format</label>
+          <div class="format-pills" id="exportFormatPills">
+            <button class="format-pill-btn active" data-format="image/jpeg" data-ext="jpg">
+              <strong>JPG</strong>
+              <span>Best for photos</span>
+            </button>
+            <button class="format-pill-btn" data-format="image/png" data-ext="png">
+              <strong>PNG</strong>
+              <span>Lossless & transparent</span>
+            </button>
+            <button class="format-pill-btn" data-format="image/webp" data-ext="webp">
+              <strong>WebP</strong>
+              <span>Modern & compact</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="export-preview-wrap">
+          <img id="exportPreviewImg" alt="Export preview">
+        </div>
+
+        <div class="export-group">
+          <div class="control-label">
+            <label>Output Resolution</label>
+            <button type="button" class="link-mini-btn" id="exportOrigResBtn">Original Size</button>
+          </div>
+          <div class="export-dim-inputs">
+            <div class="dim-field">
+              <span>W</span>
+              <input type="number" id="exportWidthInput" min="32" max="8000" aria-label="Export Width">
+            </div>
+            <button type="button" class="dim-lock-btn active" id="exportRatioLockBtn" title="Lock Aspect Ratio">🔗</button>
+            <div class="dim-field">
+              <span>H</span>
+              <input type="number" id="exportHeightInput" min="32" max="8000" aria-label="Export Height">
+            </div>
+          </div>
+        </div>
+
+        <div class="export-group" id="qualityGroup">
+          <div class="control-label">
+            <label for="exportQuality">Quality</label>
+            <output id="exportQualityValue">92%</output>
+          </div>
+          <input id="exportQuality" type="range" min="10" max="100" value="92">
+        </div>
+
+        <label class="toggle-check-row" id="pngTransparentRow" style="display:none;">
+          <input type="checkbox" id="exportPngTransparent">
+          <span>Transparent Background (keep unmasked/overlay transparency)</span>
+        </label>
+
+        <div class="export-summary-box">
+          <div class="summary-item">
+            <span class="s-label">Dimensions</span>
+            <span class="s-val" id="exportDimensions">1920 × 1080 px</span>
+          </div>
+          <div class="summary-item">
+            <span class="s-label">Estimated Size</span>
+            <span class="s-val highlight" id="exportFileSize">Calculating...</span>
+          </div>
+        </div>
+
+        <div class="export-progress-wrap" id="exportProgressWrap" hidden>
+          <div class="export-progress-bar" id="exportProgressBar"></div>
+        </div>
+
+        <div class="export-group">
+          <label class="group-label" for="exportFilename">File Name</label>
+          <div class="filename-input-wrap">
+            <input type="text" class="text-input" id="exportFilename" value="your-edits-photo">
+            <span class="filename-ext" id="exportExtTag">.jpg</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn secondary" id="copyClipboardBtn">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          <span>Copy Image</span>
+        </button>
+        <button class="btn primary" id="downloadConfirmBtn">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Download Photo</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Photo Rating Chat Drawer -->
+  <div class="chat-drawer" id="chatDrawer" hidden role="dialog" aria-modal="false" aria-labelledby="chatDrawerTitle">
+    <div class="chat-header">
+      <div>
+        <strong id="chatDrawerTitle">AI Edit Rating Assistant</strong>
+        <span class="chat-sub">Live pixel luminance, color & tone analyzer</span>
+      </div>
+      <button class="chat-close" id="closeChatBtn" aria-label="Close rating chat">✕</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="msg bot">Welcome to the Pro Studio! Upload a photo and apply any adjustments, creative filters, or drawings, then tap <b>"Rate Current Edit"</b> below. I'll inspect lighting, contrast, color harmony, and composition to give you a rating out of 10 and pro suggestions!</div>
+    </div>
+    <div class="chat-quick-actions">
+      <button class="chip-btn" id="rateNowBtn">✨ Rate Current Edit</button>
+      <button class="chip-btn" id="tipsBtn">💡 How to improve?</button>
+      <button class="chip-btn" id="autoFixBtn">⚡ Auto-Balance</button>
+    </div>
+    <form class="chat-input-row" id="chatForm">
+      <input type="text" id="chatInput" placeholder="Ask about lighting, tones, score..." autocomplete="off">
+      <button type="submit" class="btn primary small">Send</button>
+    </form>
+  </div>
+
+  <!-- Interactive Help Center Modal -->
+  <div class="modal-backdrop help-backdrop" id="helpModal" hidden role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+    <div class="modal-card help-modal-card">
+      <div class="modal-header help-modal-header">
+        <div class="help-header-left">
+          <button type="button" class="btn small secondary help-back-btn" id="helpBackBtn" hidden aria-label="Back to all tutorials">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+            <span>Back</span>
+          </button>
+          <div>
+            <h3 id="helpModalTitle">YOUR EDITS Help Center</h3>
+            <span class="modal-sub" id="helpModalSub">Interactive guides, tool walkthroughs & FAQs</span>
+          </div>
+        </div>
+        <button type="button" class="modal-close" id="closeHelpBtn" aria-label="Close Help Center">✕</button>
+      </div>
+
+      <div class="modal-body help-modal-body" id="helpModalBody">
+        <div class="help-search-wrap" id="helpSearchWrap">
+          <svg class="ico help-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" class="text-input help-search-input" id="helpSearchInput" placeholder="Search tutorials (e.g., crop, filters, text, curves, export)..." autocomplete="off">
+          <button type="button" class="help-search-clear" id="helpSearchClear" hidden aria-label="Clear search">✕</button>
+        </div>
+
+        <div id="helpHomeView">
+          <div class="help-section-label">Step-by-Step Tool Tutorials</div>
+          <div class="help-cat-grid" id="helpCategoryGrid"></div>
+
+          <div class="help-section-label" style="margin-top:18px;">Frequently Asked Questions (FAQs)</div>
+          <div class="help-faq-list" id="helpFaqList"></div>
+        </div>
+
+        <div id="helpDetailView" hidden></div>
+      </div>
+
+      <div class="modal-footer help-modal-footer">
+        <div class="help-nav-pills" id="helpDetailNav" hidden>
+          <button type="button" class="btn small secondary" id="helpPrevTutBtn">← Previous</button>
+          <button type="button" class="btn small secondary" id="helpNextTutBtn">Next →</button>
+        </div>
+        <button type="button" class="btn primary small" id="helpDoneBtn">Got it, Back to Editor</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

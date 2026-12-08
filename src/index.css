@@ -1,0 +1,202 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --studio-bg: #141413;
+    --studio-deep: #10100F;
+    --studio-surface: #1C1C1A;
+    --studio-elevated: #242421;
+    --studio-paper: #EAE6DF;
+    --studio-paper-muted: #DFD9CE;
+    --studio-border: #2C2C29;
+    --studio-border-strong: #42413C;
+    --studio-paper-border: #C9C3B8;
+    --studio-vermilion: #E04F26;
+    --studio-vermilion-hover: #C8431E;
+    --studio-brass: #C8A96A;
+    --studio-text: #EAE6DF;
+    --studio-text-muted: #A6A29A;
+    --studio-text-faint: #76736C;
+    --studio-ink: #141413;
+    --studio-ink-muted: #4E4C47;
+  }
+
+  html {
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    scroll-padding-top: 72px;
+    background-color: var(--studio-bg);
+    color: var(--studio-text);
+    overflow-x: hidden;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--studio-bg);
+    color: var(--studio-text);
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #E04F26;
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+}
+
+.font-mono-tabular {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle tactile darkroom film grain overlay (matte, no dots, no blur) */
+.darkroom-grain {
+  position: relative;
+}
+
+.darkroom-grain::before {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+/* Transparency checkerboard for canvas stage (warm graphite darkroom tones) */
+.canvas-bg-checker {
+  background-color: #161614;
+  background-image:
+    linear-gradient(45deg, #21211E 25%, transparent 25%),
+    linear-gradient(-45deg, #21211E 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #21211E 75%),
+    linear-gradient(-45deg, transparent 75%, #21211E 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+}
+
+.canvas-bg-dark {
+  background-color: #181816;
+}
+
+.canvas-bg-obsidian {
+  background-color: #0D0D0C;
+}
+
+.canvas-bg-light {
+  background-color: #EAE6DF;
+}
+
+/* Precision Analog Hardware Fader Sliders */
+input[type='range'].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 26px;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range'].studio-slider::-webkit-slider-runnable-track {
+  height: 2px;
+  border-radius: 1px;
+  background: #3A3935;
+}
+
+input[type='range'].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 18px;
+  border-radius: 2px;
+  background: #EAE6DF;
+  border: 1.5px solid #141413;
+  margin-top: -8px;
+  transition: background-color 0.14s ease, transform 0.14s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type='range'].studio-slider:hover::-webkit-slider-thumb,
+input[type='range'].studio-slider:focus-visible::-webkit-slider-thumb {
+  background: #E04F26;
+  transform: scaleY(1.08);
+}
+
+input[type='range'].studio-slider::-moz-range-track {
+  height: 2px;
+  border-radius: 1px;
+  background: #3A3935;
+}
+
+input[type='range'].studio-slider::-moz-range-thumb {
+  width: 12px;
+  height: 18px;
+  border-radius: 2px;
+  background: #EAE6DF;
+  border: 1.5px solid #141413;
+  transition: background-color 0.14s ease;
+}
+
+input[type='range'].studio-slider:hover::-moz-range-thumb {
+  background: #E04F26;
+}
+
+/* Custom architectural scrollbars */
+.studio-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.studio-scroll::-webkit-scrollbar-track {
+  background: #141413;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb {
+  background: #343430;
+  border-radius: 2px;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb:hover {
+  background: #C8A96A;
+}
+
+/* Subtle crisp entrance without blur */
+@keyframes editorialReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.portal-enter {
+  animation: editorialReveal 0.18s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
